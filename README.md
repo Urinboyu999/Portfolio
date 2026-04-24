@@ -12,8 +12,6 @@ The project showcases my skills, projects, and basic information about me as a b
 * 💼 Backend Developer (Python, Django)
 * 📍 Uzbekistan
 * 📧 Email: [urinboyu999@gmail.com](mailto:urinboyu999@gmail.com)
-* ) (edit this)
-* 🌐 Portfolio: (add your link if deployed)
 
 ---
 
