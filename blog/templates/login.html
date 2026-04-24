@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirish — MyApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --glass-bg: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.22);
+  --blur: blur(24px);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body {
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; overflow: hidden;
+}
+.mesh {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 25%, rgba(139,92,246,0.6) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 65% at 88% 75%, rgba(14,165,233,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 45% at 55% 15%, rgba(236,72,153,0.3) 0%, transparent 60%),
+    #0f0822;
+}
+.orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(70px); }
+.orb-1 { width:420px;height:420px;background:rgba(124,58,237,0.6);top:-120px;left:-120px; animation:f1 9s ease-in-out infinite; }
+.orb-2 { width:380px;height:380px;background:rgba(14,165,233,0.5);bottom:-100px;right:-100px; animation:f2 11s ease-in-out infinite; }
+.orb-3 { width:280px;height:280px;background:rgba(236,72,153,0.35);top:35%;left:65%; animation:f3 7s ease-in-out infinite; }
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(35px,25px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,-35px)}}
+@keyframes f3{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-18px)}}
+
+.wrap {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 420px; padding: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.20);
+  backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  border-radius: 28px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.18);
+  padding: 48px 40px;
+  animation: fadeUp 0.75s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Top brand */
+.brand {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 40px;
+}
+.brand-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(139,92,246,0.8), rgba(14,165,233,0.8));
+  border: 1px solid rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(139,92,246,0.4);
+  backdrop-filter: blur(10px);
+}
+.brand-icon svg { width:22px;height:22px;color:#fff; }
+.brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+.brand-dot { width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#38bdf8);margin-left:2px;display:inline-block; }
+
+h2 { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
+.sub { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 36px; font-weight: 400; }
+
+.field { margin-bottom: 18px; }
+.label { display:block; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:8px; font-family:'JetBrains Mono',monospace; }
+.inp {
+  width:100%; padding:13px 16px;
+  background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14);
+  border-radius:12px; color:#fff; font-family:'Outfit',sans-serif; font-size:15px;
+  outline:none; transition:all 0.25s;
+}
+.inp::placeholder { color:rgba(255,255,255,0.28); }
+.inp:focus { border-color:rgba(167,139,250,0.55); background:rgba(167,139,250,0.10); box-shadow:0 0 0 3px rgba(167,139,250,0.13); }
+
+/* Messages */
+.messages { margin-bottom: 16px; }
+.msg {
+  display:flex;align-items:center;gap:8px;
+  background:rgba(248,113,113,0.12); border:1px solid rgba(248,113,113,0.25);
+  border-radius:10px; padding:10px 14px;
+  color:#fca5a5; font-size:13px; margin-bottom:8px;
+  font-family:'JetBrains Mono',monospace;
+}
+.msg::before{content:'⚠';font-size:14px;}
+
+.btn {
+  width:100%; padding:14px;
+  background:linear-gradient(135deg, rgba(139,92,246,0.85), rgba(14,165,233,0.85));
+  border:1px solid rgba(255,255,255,0.18); border-radius:12px;
+  color:#fff; font-family:'Outfit',sans-serif; font-size:16px; font-weight:700;
+  cursor:pointer; margin-top:8px; transition:all 0.25s; letter-spacing:0.2px;
+}
+.btn:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(139,92,246,0.4); }
+.btn:active { transform:translateY(0); }
+
+.sep { display:flex;align-items:center;gap:12px;margin:28px 0; }
+.sep-line { flex:1;height:1px;background:rgba(255,255,255,0.10); }
+.sep-txt { color:rgba(255,255,255,0.3);font-size:12px;font-family:'JetBrains Mono',monospace; }
+
+.foot { text-align:center;color:rgba(255,255,255,0.4);font-size:13px; }
+.foot a { color:#a78bfa; text-decoration:none; font-weight:600; }
+.foot a:hover { color:#c4b5fd; }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="brand-name">MyApp<span class="brand-dot"></span></span>
+    </div>
+
+    <h2>Xush kelibsiz 👋</h2>
+    <p class="sub">Davom etish uchun tizimga kiring</p>
+
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+      <div class="msg">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="field">
+        <label class="label">Username</label>
+        <input class="inp" type="text" name="username" placeholder="username kiriting" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label class="label">Parol</label>
+        <input class="inp" type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn">Kirish →</button>
+    </form>
+
+    <div class="sep">
+      <div class="sep-line"></div>
+      <span class="sep-txt">yoki</span>
+      <div class="sep-line"></div>
+    </div>
+    <div class="foot">Akkaunt yo'qmi? <a href="/register/">Ro'yxatdan o'tish</a></div>
+  </div>
+</div>
+</body>
+</html>

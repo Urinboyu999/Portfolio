@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil — MyApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:#06040f;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+.mesh{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(124,58,237,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 60% at 88% 80%, rgba(14,165,233,0.4) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 55% 50%, rgba(236,72,153,0.18) 0%, transparent 60%),
+    #06040f;
+}
+.orb{position:fixed;border-radius:50%;pointer-events:none;filter:blur(75px);z-index:0;}
+.orb-1{width:420px;height:420px;background:rgba(109,40,217,0.4);top:-130px;left:-130px;animation:ob1 10s ease-in-out infinite;}
+.orb-2{width:380px;height:380px;background:rgba(14,165,233,0.32);bottom:-100px;right:-100px;animation:ob2 12s ease-in-out infinite;}
+.orb-3{width:260px;height:260px;background:rgba(236,72,153,0.2);top:45%;left:62%;animation:ob3 8s ease-in-out infinite;}
+@keyframes ob1{0%,100%{transform:translate(0,0)}50%{transform:translate(32px,24px)}}
+@keyframes ob2{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,-32px)}}
+@keyframes ob3{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-16px)}}
+
+/* CARD */
+.card{
+  position:relative;z-index:10;
+  width:100%;max-width:560px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border-radius:28px;
+  padding:40px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+  animation:fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* BACK LINK */
+.back-link{
+  display:inline-flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.4);font-size:13px;font-weight:600;
+  text-decoration:none;padding:8px 14px;border-radius:10px;
+  font-family:'JetBrains Mono',monospace;
+  transition:all 0.2s;margin-bottom:32px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+}
+.back-link:hover{color:#fff;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.14);}
+.back-link svg{transition:transform 0.2s;}
+.back-link:hover svg{transform:translateX(-4px);}
+
+/* PROFILE HEADER */
+.profile-header{
+  display:flex;align-items:center;gap:22px;
+  margin-bottom:36px;
+  padding:22px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+}
+
+/* AVATAR */
+.avatar-wrap{
+  position:relative;
+  width:88px;height:88px;
+  flex-shrink:0;
+}
+.avatar-ring{
+  position:absolute;inset:-3px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#7c3aed,#0ea5e9,#f472b6);
+  animation:spin 6s linear infinite;
+  z-index:0;
+}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.avatar-inner{
+  position:absolute;inset:2px;
+  border-radius:50%;
+  background:#06040f;
+  z-index:1;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.avatar-img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  border-radius:50%;
+  display:none;
+}
+.avatar-fallback{
+  font-size:32px;font-weight:800;
+  background:linear-gradient(135deg,#a78bfa,#38bdf8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* Upload hint on hover */
+.avatar-wrap:hover .avatar-overlay{opacity:1;}
+.avatar-overlay{
+  position:absolute;inset:2px;border-radius:50%;z-index:2;
+  background:rgba(0,0,0,0.55);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:0.2s;cursor:pointer;
+  font-size:20px;
+}
+
+.profile-info{flex:1;min-width:0;}
+.profile-name{
+  font-size:24px;font-weight:800;letter-spacing:-0.5px;
+  margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.profile-email{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:rgba(255,255,255,0.4);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.profile-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:10px;
+  background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.25);
+  border-radius:50px;padding:4px 12px;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:#a78bfa;font-family:'JetBrains Mono',monospace;
+}
+.profile-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:#a78bfa;}
+
+/* DIVIDER */
+.divider{
+  display:flex;align-items:center;gap:12px;margin-bottom:24px;
+}
+.divider-line{flex:1;height:1px;background:rgba(255,255,255,0.07);}
+.divider-txt{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);font-family:'JetBrains Mono',monospace;}
+
+/* FORM FIELDS */
+.field{margin-bottom:16px;}
+.form-label{
+  display:block;font-size:11px;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:8px;
+  font-family:'JetBrains Mono',monospace;
+}
+.form-inp{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.11);
+  border-radius:12px;color:#fff;
+  font-family:'Outfit',sans-serif;font-size:15px;
+  outline:none;transition:all 0.22s;
+}
+.form-inp::placeholder{color:rgba(255,255,255,0.22);}
+.form-inp:focus{
+  border-color:rgba(139,92,246,0.55);
+  background:rgba(139,92,246,0.08);
+  box-shadow:0 0 0 3px rgba(139,92,246,0.12);
+}
+
+/* FILE INPUT */
+.file-label{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.11);
+  border-radius:12px;cursor:pointer;transition:all 0.22s;
+}
+.file-label:hover{border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.07);}
+.file-icon{
+  width:36px;height:36px;border-radius:9px;flex-shrink:0;
+  background:rgba(139,92,246,0.18);border:1px solid rgba(139,92,246,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.file-txt{flex:1;min-width:0;}
+.file-main{font-size:14px;font-weight:600;margin-bottom:2px;}
+.file-sub{font-size:11px;color:rgba(255,255,255,0.35);font-family:'JetBrains Mono',monospace;}
+input[type="file"]{display:none;}
+
+/* PREVIEW STRIP */
+.img-preview{
+  display:none;
+  margin-top:10px;
+  padding:10px 14px;
+  background:rgba(74,222,128,0.07);
+  border:1px solid rgba(74,222,128,0.2);
+  border-radius:10px;
+  font-size:13px;color:#4ade80;
+  font-family:'JetBrains Mono',monospace;
+  align-items:center;gap:8px;
+}
+.img-preview.show{display:flex;}
+
+/* SUBMIT BUTTON */
+.submit-btn{
+  width:100%;padding:14px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.9),rgba(14,165,233,0.9));
+  color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;
+  cursor:pointer;transition:all 0.25s;margin-top:8px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(124,58,237,0.4);}
+.submit-btn:active{transform:translateY(0);}
+
+/* DANGER ZONE */
+.danger-zone{
+  margin-top:28px;
+  background:rgba(239,68,68,0.06);
+  border:1px solid rgba(239,68,68,0.2);
+  border-radius:18px;
+  padding:24px;
+}
+.danger-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:rgba(248,113,113,0.8);font-family:'JetBrains Mono',monospace;
+  margin-bottom:14px;
+}
+.danger-title::before{content:'⚠';font-size:14px;}
+.danger-desc{
+  font-size:13px;color:rgba(255,255,255,0.38);
+  line-height:1.6;margin-bottom:18px;
+  font-family:'JetBrains Mono',monospace;
+}
+.delete-btn{
+  width:100%;padding:13px;border:none;border-radius:12px;
+  background:rgba(239,68,68,0.1);
+  border:1px solid rgba(239,68,68,0.3);
+  color:#fca5a5;font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;
+  cursor:pointer;transition:all 0.25s;
+}
+.delete-btn:hover{background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.55);color:#f87171;transform:translateY(-1px);}
+
+/* CONFIRM MODAL */
+.modal-overlay{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.show{display:flex;}
+.modal-box{
+  background:rgba(12,8,24,0.95);
+  border:1px solid rgba(239,68,68,0.25);
+  backdrop-filter:blur(32px);
+  border-radius:22px;
+  padding:36px;
+  max-width:420px;width:100%;
+  box-shadow:0 24px 80px rgba(0,0,0,0.5);
+  animation:modalIn 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.93)}to{opacity:1;transform:scale(1)}}
+.modal-icon{font-size:44px;text-align:center;margin-bottom:16px;}
+.modal-title{font-size:20px;font-weight:800;text-align:center;margin-bottom:8px;letter-spacing:-0.5px;}
+.modal-desc{font-size:13px;color:rgba(255,255,255,0.45);text-align:center;line-height:1.65;margin-bottom:8px;font-family:'JetBrains Mono',monospace;}
+.modal-warn{font-size:12px;color:#fca5a5;text-align:center;margin-bottom:28px;font-family:'JetBrains Mono',monospace;}
+.modal-btns{display:flex;gap:10px;}
+.modal-cancel{flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.modal-cancel:hover{background:rgba(255,255,255,0.12);}
+.modal-confirm{flex:1;padding:12px;border-radius:12px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);color:#f87171;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.modal-confirm:hover{background:rgba(239,68,68,0.28);border-color:rgba(239,68,68,0.6);}
+</style>
+</head>
+<body>
+
+<div class="mesh"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="card">
+
+  <!-- BACK -->
+  <a href="/" class="back-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Bosh sahifaga qaytish
+  </a>
+
+  <!-- PROFILE HEADER -->
+  <div class="profile-header">
+    <div class="avatar-wrap" onclick="document.getElementById('avatarInput').click()">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        {% if profile.image %}
+          <img id="avatarPreview" class="avatar-img" src="{{ profile.image.url }}" style="display:block;">
+          <div id="avatarFallback" class="avatar-fallback" style="display:none;">{{ user.username|first|upper }}</div>
+        {% else %}
+          <img id="avatarPreview" class="avatar-img">
+          <div id="avatarFallback" class="avatar-fallback">{{ user.username|first|upper }}</div>
+        {% endif %}
+      </div>
+      <div class="avatar-overlay">📷</div>
+    </div>
+
+    <div class="profile-info">
+      <div class="profile-name">{{ user.username }}</div>
+      <div class="profile-email">{{ user.email }}</div>
+      <div class="profile-badge">Foydalanuvchi</div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-txt">Ma'lumotlar</span>
+     <span class="divider-txt"></span>
+    <div class="divider-line"></div>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+    <div class="field">
+      <label class="form-label">Foydalanuvchi nomi</label>
+      <input type="text" name="username" class="form-inp" value="{{ user.username }}" placeholder="username">
+    </div>
+
+    <div class="field">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-inp" value="{{ user.email }}" placeholder="you@gmail.com">
+    </div>
+
+    <div class="field">
+      <label class="form-label">Profil rasmi</label>
+      <label class="file-label" for="avatarInput">
+        <div class="file-icon">🖼️</div>
+        <div class="file-txt">
+          <div class="file-main" id="fileMain">Rasm tanlash</div>
+          <div class="file-sub">JPG, PNG, WEBP — maks 5MB</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </label>
+      <input type="file" name="image" id="avatarInput" accept="image/*">
+      <div class="img-preview" id="imgPreview">
+        <span>✓</span><span id="imgName"></span>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Saqlash →</button>
+  </form>
+
+  <!-- DANGER ZONE -->
+  <div class="danger-zone">
+    <div class="danger-title">Xavfli hudud</div>
+    <p class="danger-desc">Akkauntni o'chirgandan so'ng barcha ma'lumotlaringiz, commentlaringiz va profilingiz butunlay o'chiriladi. Bu amalni qaytarib bo'lmaydi.</p>
+    <button class="delete-btn" onclick="showDeleteModal()">🗑 Akkauntni o'chirish</button>
+  </div>
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-icon">🗑️</div>
+    <div class="modal-title">Akkauntni o'chirasizmi?</div>
+    <p class="modal-desc">{{ user.username }} — bu akkaunt va barcha ma'lumotlar o'chiriladi.</p>
+    <p class="modal-warn">⚠ Bu amalni qaytarib bo'lmaydi!</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="hideDeleteModal()">Bekor qilish</button>
+      <form method="POST" action="" style="flex:1;">
+        {% csrf_token %}
+        <button name="account_delete" type="submit" class="modal-confirm" style="width:100%;">Ha, o'chirish</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const input    = document.getElementById('avatarInput');
+const preview  = document.getElementById('avatarPreview');
+const fallback = document.getElementById('avatarFallback');
+const fileMain = document.getElementById('fileMain');
+const imgPrev  = document.getElementById('imgPreview');
+const imgName  = document.getElementById('imgName');
+
+input.addEventListener('change', function(){
+  const file = this.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    if(fallback) fallback.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+
+  fileMain.textContent = file.name.length > 24 ? file.name.slice(0,22)+'...' : file.name;
+  imgName.textContent  = (file.size/1024).toFixed(0) + ' KB — ' + file.name;
+  imgPrev.classList.add('show');
+});
+
+function showDeleteModal(){
+  document.getElementById('deleteModal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function hideDeleteModal(){
+  document.getElementById('deleteModal').classList.remove('show');
+  document.body.style.overflow='auto';
+}
+document.getElementById('deleteModal').addEventListener('click', function(e){
+  if(e.target===this) hideDeleteModal();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') hideDeleteModal();
+});
+</script>
+</body>
+</html>
