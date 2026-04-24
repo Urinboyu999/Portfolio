@@ -1,4 +1,4 @@
-# 🚀 Portfolio Project
+# 🚀 Django Project
 
 ## 📌 About the Project
 
